@@ -1,22 +1,26 @@
 Bal = 5000
-try :
+correct_pin = 6996
+
+try:
+    entered_pin = int(input("Enter your pin: "))
+    if entered_pin != correct_pin:
+        raise ValueError("Incorrect pin")
+
     amount = int(input("Enter the amount to withdraw: "))
-    if amount > Bal:
+    if amount <= 0:
+        print("Invalid amount.")
+        print("Transaction Declined")
+    elif amount > Bal:
         print("Insufficient balance.")
         print("Transaction Declined")
-    else: 
+    else:
+        Bal -= amount
         print("Transaction Successful")
-except money_error :
-    print("It was not you it was me,sorry")
-else:
-    print("Transaction Successfully")
+        choice = input("Want to show balance? (yes/no): ")
+        if choice == "yes":
+            print("Your balance is:", Bal)
+        print("Thank you for using our services")
+except ValueError as error:
+    print(error)
 finally:
-    print("please take your card")  
-
-    print("want to show balance??")
-Choice = input()
-if Choice == "yes":
-    print("your balance is:", Bal-amount)
-    print("thank you for using our services")
-else :
-    print("thank you for using our services")    
+    print("Please take your card")    
